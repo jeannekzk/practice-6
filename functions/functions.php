@@ -4,8 +4,6 @@
 function connect(): mysqli {
     $cfg = require __DIR__ . "/../config.php";
 
-    echo "Travel Docker\n";
-
     $mysqli = @new mysqli($cfg["host"], $cfg["user"], $cfg["pass"], $cfg["db"]);
 
     if ($mysqli -> connect_error) {
