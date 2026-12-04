@@ -21,7 +21,7 @@ extension=mysqli
 ### Стартовать сервер с переменными окружения
 Переменные устанавливаем на процесс в терминале один раз
 ```bash
-export MYSQL_HOST=localhost MYSQL_USER=root MYSQL_ROOT_PASSWORD=test
+export MYSQL_HOST=localhost MYSQL_USER=root MYSQL_ROOT_PASSWORD=secret
 ```
 Запуск сервера PHP
 ```

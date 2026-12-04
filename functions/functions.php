@@ -33,7 +33,7 @@ function createTables(mysqli $db) {
             hotel varchar(200) not null,
             cityid int not null,
             countryid int not null,
-            starts int,
+            stars int,
             cost int,
             info varchar(200),
             foreign key (cityid) references cities(id) on delete cascade,

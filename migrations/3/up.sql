@@ -1,4 +1,4 @@
-insert into hotels (hotel, cityid, countryid, starts, cost, info) values
+insert into hotels (hotel, cityid, countryid, stars, cost, info) values
 ('Hotel 1', (select id from cities where city = 'Пекин'), (select id from cities where city = 'Пекин' limit1), 4, 1000, 'Info 1'),
 ('Hotel 2', (select id from cities where city = 'Нижний Новгород'), (select id from cities where city = 'Нижний Новгород' limit 1), 5, 1500, 'Info 2'),
 ('Hotel 3', (select id from cities where city = 'Самара'), (select id from cities where city = 'Самара' limit 1), 3, 800, 'Info 3'),

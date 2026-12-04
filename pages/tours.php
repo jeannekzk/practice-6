@@ -58,3 +58,51 @@
 
     <button type="submit" name="selcity" class="btn btn-xs btn-primary">Выбрать город</button>
 </form>
+
+
+<button type="submit" name="selcity" class="btn btn-xs btn-primary">Выбрать город</button>
+</form>
+
+<?php
+    if (isset($_POST['selcity'])) {
+        $cityid = (int) ($_POST['cityid'] ?? 0);
+
+        if ($cityid > 0) {
+            $stmt = $db->prepare(
+                "select co.country, ci.city, ho.hotel, ho.cost, ho.stars,ho.id
+                from countries co, hotels ho, cities ci
+                where ho.cityid = ci.id 
+                and ci.countryid = co.id
+                 and ci.id = ?"
+            );
+            $stmt->bind_param("i", $cityid);
+            $stmt->execute();
+
+            $res = $stmt->get_result();
+            echo '<table class="table table-striped tbtours text-center" style="margin-top:20px">';
+            echo '<thead><tr><th>Hotel</th><th>Country</th><th>City</th><th>Price</th><th>Stars</th></tr>Links</thead>';
+            echo '<tbody>';
+           while ($row = $res->fetch_row()) {
+                 $country = htmlspecialchars($row[0], ENT_QUOTES, 'UTF-8');
+                 $city = htmlspecialchars($row[1], ENT_QUOTES, 'UTF-8');
+                 $hotel = htmlspecialchars($row[2], ENT_QUOTES, 'UTF-8');
+                 $cost = htmlspecialchars($row[3], ENT_QUOTES, 'UTF-8');
+                 $stars = htmlspecialchars($row[4], ENT_QUOTES, 'UTF-8');
+                 $id = htmlspecialchars($row[5], ENT_QUOTES, 'UTF-8');
+
+                 echo '<tr>';
+                 echo '<td>' .$hotel . '</td>';
+                 echo '<td>' .$country . '</td>';
+                 echo '<td>' .$city . '</td>';
+                 echo '<td>' .$cost . '</td>';
+                 echo '<td>' .$stars . '</td>';
+                 echo '</tr><a href="page/hotelinfo.php?id=' . $id . '">Подробнее</a></td> ';
+                 echo '</tr>';
+            }
+            echo '</tbody>';
+            echo '</table>';
+            $stmt->close();
+
+            }
+        }
+        ?>
